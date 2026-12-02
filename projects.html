@@ -6,112 +6,264 @@
     <title>Projects | Serin Baek</title>
     <link rel="icon" href="CFTR.png" type="image/png">
     <style>
+        :root {
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --accent: #2b6cb0;
+            --border: #e2e8f0;
+            --bg-subtle: #f8f9fa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-primary);
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        .nav-wrapper {
+            text-align: center;
+            margin-bottom: 48px;
+        }
         .nav-bar {
-            margin-bottom: 40px;
-            background: #f8f9fa;
-            display: inline-block;
-            padding: 8px 16px;
+            background: var(--bg-subtle);
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 10px;
             border-radius: 30px;
             border: 1px solid #eaeaea;
         }
         .nav-bar a {
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
             color: #666;
-            padding: 8px 16px;
+            padding: 7px 16px;
             border-radius: 20px;
             transition: all 0.2s ease-in-out;
-            margin: 0 4px;
         }
         .nav-bar a:hover {
             color: #000;
             background: #e9ecef;
         }
-        /* Pressed-in / Dented active button look */
         .nav-bar a.active {
-            color: #333;
+            color: #222;
             background: #e2e6ea;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
-            font-weight: bold;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+            font-weight: 600;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        /* Project Entries */
+        .project-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .project-card {
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border);
+        }
+        .project-card:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .project-meta-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        .lab-name {
+            font-weight: 600;
+            color: var(--accent);
+        }
+        .project-date {
+            color: var(--text-muted);
+            font-variant-numeric: tabular-nums;
+        }
+        .project-title {
+            font-size: 20px;
+            font-weight: 650;
+            line-height: 1.35;
+            margin: 0 0 6px 0;
+            letter-spacing: -0.01em;
+        }
+        .supervisors {
+            font-size: 14.5px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+        .project-desc {
+            font-size: 15.5px;
+            color: var(--text-secondary);
+            margin: 0 0 14px 0;
+        }
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .tag {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+            background: var(--bg-subtle);
+            border: 1px solid var(--border);
+            padding: 2px 10px;
+            border-radius: 12px;
         }
     </style>
 </head>
-<body style="font-family: Arial, sans-serif; text-align: center; max-width: 800px; margin: 0 auto; padding: 20px;">
-    
+<body>
+
     <!-- Navigation Menu -->
-    <div class="nav-bar">
-        <a href="index.html">About</a>
-        <a href="bsc-thesis.html">BSc Thesis</a>
-        <a href="projects.html" class="active">Projects</a>
-        <a href="hobbies.html">Hobbies</a>
+    <div class="nav-wrapper">
+        <nav class="nav-bar">
+            <a href="index.html">About</a>
+            <a href="bsc-thesis.html">BSc Thesis</a>
+            <a href="projects.html" class="active">Projects</a>
+            <a href="hobbies.html">Hobbies</a>
+        </nav>
     </div>
 
     <!-- Page Header -->
-    <h1 style="font-size: 32px; margin-bottom: 5px;"><strong>Projects</strong></h1>
-    
+    <header>
+        <h1>Projects</h1>
+    </header>
+
     <!-- Projects Content -->
-    <div style="text-align: left; margin-top: 40px;">
-        
-        <!-- Moss Group -->
-        <div style="margin-bottom: 5px;">
-            <h2 style="font-size: 22px; margin-bottom: 0px;">Characterising Electrical Heterogeneity in Human Airway Epithelial Cells</h2>
-            <h3 style="font-size: 18px; margin-bottom: 0px;">Moss Group, UCL</h3>
-            <h4 style="font-size: 16px; color: #555; margin-top: 0; margin-bottom: 10px;">Supervised by Professor Guy Moss, Dr. Omar Hamed and Dr. Rob Hynds | October 2026 - present</h4>
-            <p style="font-size: 16px; line-height: 1.6; margin-top: 0;">
-                Investigating electrical heterogeneity across epithelial cell types and membrane compartments in primary human nasal epithelia. Conducting parameter sensitivity analysis of a transcript-informed ion transport model in MATLAB to identify which channels and transporters exert the greatest influence on membrane potential across epithelial cell types. 
-        </div>
+    <main class="project-list">
+
+        <!-- Moss Group (Current) -->
+        <article class="project-card">
+            <div class="project-meta-top">
+                <span class="lab-name">Moss Group, UCL</span>
+                <span class="project-date">Oct 2026 – Present</span>
+            </div>
+            <h2 class="project-title">Characterising Electrical Heterogeneity in Human Airway Epithelial Cells</h2>
+            <div class="supervisors">Supervised by Prof. Guy Moss, Dr. Omar Hamed & Dr. Rob Hynds</div>
+            <p class="project-desc">
+                Investigating electrical heterogeneity across epithelial cell types and membrane compartments in primary human nasal epithelia. Conducting parameter sensitivity analysis of a transcript-informed ion transport model in MATLAB to identify which channels and transporters exert the greatest influence on membrane potential across epithelial cell types.
+            </p>
+            <div class="tags">
+                <span class="tag">MATLAB</span>
+                <span class="tag">Ion Transport Modelling</span>
+                <span class="tag">Electrophysiology</span>
+            </div>
+        </article>
+
         <!-- Schiavo Group -->
-        <div style="margin-bottom: 5px;">
-            <h2 style="font-size: 22px; margin-bottom: 0px;">Molecular Mechanism of Cytoplasmic Dynein-1 Assembly and Regulation</h2>
-            <h3 style="font-size: 18px; margin-bottom: 0px;">Schiavo Group, UCL Queen Square Institute of Neurology</h3>
-            <h4 style="font-size: 16px; color: #555; margin-top: 0; margin-bottom: 10px;">Supervised by Professor Giampietro Schiavo and Kai Sun | September 2026</h4>
-            <p style="font-size: 16px; line-height: 1.6; margin-top: 0;">
+        <article class="project-card">
+            <div class="project-meta-top">
+                <span class="lab-name">Schiavo Group, UCL Queen Square Institute of Neurology</span>
+                <span class="project-date">Sep 2026</span>
+            </div>
+            <h2 class="project-title">Molecular Mechanism of Cytoplasmic Dynein-1 Assembly and Regulation</h2>
+            <div class="supervisors">Supervised by Prof. Giampietro Schiavo & Kai Sun</div>
+            <p class="project-desc">
                 Investigated the structural assembly of cytoplasmic dynein-1 under conditions of LIC1/LIC2 serine phosphorylation and LIC1 G-domain overexpression using Co-IP and Western Blot competitive binding assays.
             </p>
-        </div>
+            <div class="tags">
+                <span class="tag">Co-IP</span>
+                <span class="tag">Western Blot</span>
+                <span class="tag">Protein Biochemistry</span>
+            </div>
+        </article>
 
-        <!-- Fitzgerald's Group -->
-        <div style="margin-bottom: 5px;">
-            <h2 style="font-size: 22px; margin-bottom: 0px;">Translating Non-endoscopic Assays into Novel Diagnostics for Early Detection of Oesophageal Adenocarcinoma</h2>
-            <h3 style="font-size: 18px; margin-bottom: 0px;">Fitzgerald Group, Early Cancer Institute, University of Cambridge</h4>
-            <h4 style="font-size: 16px; color: #555; margin-top: 0; margin-bottom: 10px;">Supervised by Professor Rebecca Fitzgerald, Dr. Ahsen Ustaoglu and Timothy Somerset | July 2026 - August 2026</h3>
-            <p style="font-size: 16px; line-height: 1.6; margin-top: 0;">
-                Evaluated non-endoscopic capsule sponge assays and liquid biopsies for the early detection of oesophageal adenocarcinoma. Performed SIMOA and bioinformatic methylation analyses (EM-Seq vs. 5-Base) to identify and validate candidate protein (FABP2 and REG4) and epigenetic biomarkers. Compared the efficiency of 5-Base sequencing and EM-Seq in capturing
-methylation signal as an epigenetic biomarker for Barrett’s.
+        <!-- Fitzgerald Group -->
+        <article class="project-card">
+            <div class="project-meta-top">
+                <span class="lab-name">Fitzgerald Group, Early Cancer Institute, University of Cambridge</span>
+                <span class="project-date">Jul 2026 – Aug 2026</span>
+            </div>
+            <h2 class="project-title">Translating Non-endoscopic Assays into Novel Diagnostics for Early Detection of Oesophageal Adenocarcinoma</h2>
+            <div class="supervisors">Supervised by Prof. Rebecca Fitzgerald, Dr. Ahsen Ustaoglu & Timothy Somerset</div>
+            <p class="project-desc">
+                Evaluated non-endoscopic capsule sponge assays and liquid biopsies for the early detection of oesophageal adenocarcinoma. Performed SIMOA and bioinformatic methylation analyses (EM-Seq vs. 5-Base) to identify and validate candidate protein (FABP2 and REG4) and epigenetic biomarkers. Compared the efficiency of 5-Base sequencing and EM-Seq in capturing methylation signal as an epigenetic biomarker for Barrett’s.
             </p>
-        </div>
+            <div class="tags">
+                <span class="tag">SIMOA</span>
+                <span class="tag">EM-Seq / 5-Base</span>
+                <span class="tag">Bioinformatics</span>
+            </div>
+        </article>
 
-        <!-- Moss Group -->
-        <div style="margin-bottom: 5px;"> 
-            <h2 style="font-size: 22px; margin-bottom: 0px;">Bioelectric Profiling and Ion Transport in Airway Epithelial Cells</h2>
-            <h3 style="font-size: 18px; margin-bottom: 0px;">Moss Group, UCL</h3>
-            <h4 style="font-size: 16px; color: #555; margin-top: 0; margin-bottom: 10px;">Supervised by Dr. Guy Moss and Dr. Thomas Blacker | June 2026 - September 2026</h4>
-            <p style="font-size: 16px; line-height: 1.6; margin-top: 0;">
+        <!-- Moss Group (Summer) -->
+        <article class="project-card">
+            <div class="project-meta-top">
+                <span class="lab-name">Moss Group, UCL</span>
+                <span class="project-date">Jun 2026 – Sep 2026</span>
+            </div>
+            <h2 class="project-title">Bioelectric Profiling and Ion Transport in Airway Epithelial Cells</h2>
+            <div class="supervisors">Supervised by Dr. Guy Moss & Dr. Thomas Blacker</div>
+            <p class="project-desc">
                 Investigated gap-junctional coupling between airway epithelial cells and how CFTR-expressing cells may electrically support their non-expressing neighbours. Built a resistor-network computational model in R to fit published datasets and conducted FLIM using a genetically encoded voltage indicator (JEDI-2P) in HEK293T cells to measure membrane potential.
             </p>
-        </div>
+            <div class="tags">
+                <span class="tag">R</span>
+                <span class="tag">FLIM</span>
+                <span class="tag">JEDI-2P</span>
+                <span class="tag">CFTR</span>
+            </div>
+        </article>
 
         <!-- Sihra Group -->
-        <div style="margin-bottom: 5px;"> 
-            <h2 style="font-size: 22px; margin-bottom: 0px;">Phosphorylation-Dependent Modulation of Presynaptic Plasticity</h2>
-            <h3 style="font-size: 18px; margin-bottom: 0px;">Sihra, UCL</h3>
-            <h4 style="font-size: 16px; color: #555; margin-top: 0; margin-bottom: 10px;">Supervised by Professor Talvinder Sihra | September 2025 - June 2026</h4>
-            <p style="font-size: 16px; line-height: 1.6; margin-top: 0;">
-                Analysed 82 peer reviewed studies, writing a 5000-word review on Phosphorylation Dependent Modulation of Presynaptic Plasticity, characterising a theoretical presynaptic multi-phosphocode, mapping how the temporal balance between competing kinase cascades encodes the direction and magnitude of synaptic plasticity.
+        <article class="project-card">
+            <div class="project-meta-top">
+                <span class="lab-name">Sihra Group, UCL</span>
+                <span class="project-date">Sep 2025 – Jun 2026</span>
+            </div>
+            <h2 class="project-title">Phosphorylation-Dependent Modulation of Presynaptic Plasticity</h2>
+            <div class="supervisors">Supervised by Prof. Talvinder Sihra</div>
+            <p class="project-desc">
+                Analysed 82 peer-reviewed studies, writing a 5,000-word review on phosphorylation-dependent modulation of presynaptic plasticity, characterising a theoretical presynaptic multi-phosphocode, and mapping how the temporal balance between competing kinase cascades encodes the direction and magnitude of synaptic plasticity.
             </p>
-        </div>
+            <div class="tags">
+                <span class="tag">Literature Review</span>
+                <span class="tag">Synaptic Plasticity</span>
+                <span class="tag">Kinase Signalling</span>
+            </div>
+        </article>
 
         <!-- CCMN -->
-        <div style="margin-bottom: 5px;">
-            <h2 style="font-size: 22px; margin-bottom: 0px;">Role of Astrocytic A2B Receptors in Regulating Brain Metabolism and Synaptic Plasticity</h2>
-            <h3 style="font-size: 18px; margin-bottom: 0px;">Gourine Group, Centre for Cardiovascular and Metabolic Neuroscience (CCMN), UCL</h3>
-            <h4 style="font-size: 16px; color: #555; margin-top: 0; margin-bottom: 10px;">Supervised by Professor Alexander Gourine and Dr. Alice Braga | January 2025 - April 2025</h4>
-            <p style="font-size: 16px; line-height: 1.6; margin-top: 0;">
+        <article class="project-card">
+            <div class="project-meta-top">
+                <span class="lab-name">Gourine Group, CCMN, UCL</span>
+                <span class="project-date">Jan 2025 – Apr 2025</span>
+            </div>
+            <h2 class="project-title">Role of Astrocytic A2B Receptors in Regulating Brain Metabolism and Synaptic Plasticity</h2>
+            <div class="supervisors">Supervised by Prof. Alexander Gourine & Dr. Alice Braga</div>
+            <p class="project-desc">
                 Explored how astrocytic A2B receptor activation regulates brain energy metabolism and lactate release to support synaptic plasticity. Performed cryostat sectioning and immunostaining on murine brains to evaluate metabolic signalling pathways linked to cognitive health and neurodegeneration.
             </p>
-        </div>
+            <div class="tags">
+                <span class="tag">Immunostaining</span>
+                <span class="tag">Cryostat Sectioning</span>
+                <span class="tag">Neuroscience</span>
+            </div>
+        </article>
 
-    </div>
-    
+    </main>
+
 </body>
 </html>
