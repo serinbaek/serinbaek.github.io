@@ -6,67 +6,166 @@
     <title>BSc Thesis | Serin Baek</title>
     <link rel="icon" href="CFTR.png" type="image/png">
     <style>
+        :root {
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --accent: #2b6cb0;
+            --border: #e2e8f0;
+            --bg-subtle: #f8f9fa;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-primary);
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        .nav-wrapper {
+            text-align: center;
+            margin-bottom: 44px;
+        }
         .nav-bar {
-            margin-bottom: 40px;
-            background: #f8f9fa;
-            display: inline-block;
-            padding: 8px 16px;
+            background: var(--bg-subtle);
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 10px;
             border-radius: 30px;
             border: 1px solid #eaeaea;
         }
         .nav-bar a {
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
             color: #666;
-            padding: 8px 16px;
+            padding: 7px 16px;
             border-radius: 20px;
             transition: all 0.2s ease-in-out;
-            margin: 0 4px;
         }
         .nav-bar a:hover {
             color: #000;
             background: #e9ecef;
         }
-        /* Pressed-in / Dented active button look */
         .nav-bar a.active {
-            color: #333;
+            color: #222;
             background: #e2e6ea;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
-            font-weight: bold;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+            font-weight: 600;
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 44px;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+
+        /* Thesis Content */
+        .thesis-content {
+            text-align: left;
+        }
+        .thesis-title {
+            font-size: 23px;
+            font-weight: 650;
+            line-height: 1.35;
+            letter-spacing: -0.01em;
+            margin: 0 0 8px 0;
+        }
+        .thesis-meta {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .thesis-meta span {
+            color: var(--accent);
+            font-weight: 600;
+        }
+        .thesis-summary {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin: 0 0 32px 0;
+        }
+
+        /* Figure */
+        .thesis-figure {
+            margin: 0 0 36px 0;
+            text-align: center;
+        }
+        .thesis-figure img {
+            max-width: 100%;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Abstract */
+        .abstract-section {
+            padding-top: 28px;
+            border-top: 1px solid var(--border);
+        }
+        .abstract-section h3 {
+            font-size: 19px;
+            font-weight: 650;
+            margin: 0 0 12px 0;
+        }
+        .abstract-text {
+            font-size: 15.5px;
+            color: var(--text-secondary);
+            margin: 0;
         }
     </style>
 </head>
-<body style="font-family: Arial, sans-serif; text-align: center; max-width: 800px; margin: 0 auto; padding: 20px;">
-    
+<body>
+
     <!-- Navigation Menu -->
-    <div class="nav-bar">
-        <a href="index.html">About</a>
-        <a href="bsc-thesis.html" class="active">BSc Thesis</a>
-        <a href="projects.html">Projects</a>
-        <a href="hobbies.html">Hobbies</a>
+    <div class="nav-wrapper">
+        <nav class="nav-bar">
+            <a href="index.html">About</a>
+            <a href="bsc-thesis.html" class="active">BSc Thesis</a>
+            <a href="projects.html">Projects</a>
+            <a href="hobbies.html">Hobbies</a>
+        </nav>
     </div>
 
     <!-- Page Header -->
-    <h1 style="font-size: 32px; margin-bottom: 5px;"><strong>BSc Thesis</strong></h1>
-    
+    <header>
+        <h1>BSc Thesis</h1>
+    </header>
+
     <!-- Thesis Content -->
-    <div style="text-align: left; margin-top: 40px;">
-        <h2 style="font-size: 24px; margin-bottom: 5px;">Phosphorylation Dependent Modulation of Presynaptic Plasticity</h2>
-        <h3 style="font-size: 18px; color: #555; margin-top: 0; margin-bottom: 20px;">Supervised by Professor Talvinder Sihra | UCL</h3>
-        
-        <p style="font-size: 16px; line-height: 1.6;">
+    <main class="thesis-content">
+        <h2 class="thesis-title">Phosphorylation-Dependent Modulation of Presynaptic Plasticity</h2>
+        <div class="thesis-meta">Supervised by Prof. Talvinder Sihra · <span>UCL</span></div>
+
+        <p class="thesis-summary">
             For my BSc thesis, I analysed 82 peer-reviewed studies to author a 5,000-word review characterising a theoretical presynaptic multi-phosphocode. This work mapped how the temporal balance between competing kinase cascades encodes the direction and magnitude of synaptic plasticity.
         </p>
 
-        <!-- Thesis Image Inserted Here -->
-        <img src="thesis.png" alt="Thesis Diagram" style="max-width: 100%; height: auto; display: block; margin: 30px auto; border-radius: 8px;">
+        <figure class="thesis-figure">
+            <img src="thesis.png" alt="Presynaptic multi-phosphocode and kinase cascade diagram">
+        </figure>
 
-        <!-- Abstract Section -->
-        <h4 style="font-size: 20px; margin-top: 10px; margin-bottom: 10px;">Abstract</h4>
-        <p style="font-size: 16px; line-height: 1.6; text-align: justify;">
-            Presynaptic plasticity is a fundamental determinant of synaptic efficacy, yet the molecular mechanisms governing its expression remain incompletely understood. This dissertation examines the hypothesis that protein phosphorylation constitutes a unifying regulatory mechanism coordinating presynaptic plasticity across multiple timescales. Through systematic analysis of 82 peer-reviewed studies, phosphoregulation is traced across the synaptic vesicle cycle, from reserve pool mobilisation and active zone priming to Ca²⁺-triggered fusion and endocytic recovery. The evidence demonstrates that discrete kinase and phosphatase cascades – including PKA, CaMKII, CDK5, PKC, and ERK – act on convergent substrates such as Synapsin I, Munc18-1, RIM1α, and dynamin I to bidirectionally modulate release probability, vesicle pool size, and active zone architecture. A multi-phosphocode model is proposed, wherein combinatorial phosphorylation states – rather than single phosphosite events – encode short-term, long-term, and homeostatic plasticity.
-        </p>
-    </div>
-    
+        <section class="abstract-section">
+            <h3>Abstract</h3>
+            <p class="abstract-text">
+                Presynaptic plasticity is a fundamental determinant of synaptic efficacy, yet the molecular mechanisms governing its expression remain incompletely understood. This dissertation examines the hypothesis that protein phosphorylation constitutes a unifying regulatory mechanism coordinating presynaptic plasticity across multiple timescales. Through systematic analysis of 82 peer-reviewed studies, phosphoregulation is traced across the synaptic vesicle cycle, from reserve pool mobilisation and active zone priming to Ca²⁺-triggered fusion and endocytic recovery. The evidence demonstrates that discrete kinase and phosphatase cascades – including PKA, CaMKII, CDK5, PKC, and ERK – act on convergent substrates such as Synapsin I, Munc18-1, RIM1α, and dynamin I to bidirectionally modulate release probability, vesicle pool size, and active zone architecture. A multi-phosphocode model is proposed, wherein combinatorial phosphorylation states – rather than single phosphosite events – encode short-term, long-term, and homeostatic plasticity.
+            </p>
+        </section>
+    </main>
+
 </body>
 </html>
