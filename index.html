@@ -6,142 +6,271 @@
     <title>Serin Baek</title>
     <link rel="icon" href="logo.png" type="image/png">
     <style>
-        /* Modern Navigation Bar Styling */
+        :root {
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --accent: #2b6cb0;
+            --border: #e2e8f0;
+            --bg-subtle: #f8f9fa;
+            --bubble-bg: #fcfaf0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-primary);
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        .nav-wrapper {
+            text-align: center;
+            margin-bottom: 44px;
+        }
         .nav-bar {
-            margin-bottom: 40px;
-            background: #f8f9fa;
-            display: inline-block;
-            padding: 8px 16px;
+            background: var(--bg-subtle);
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 10px;
             border-radius: 30px;
             border: 1px solid #eaeaea;
         }
         .nav-bar a {
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
             color: #666;
-            padding: 8px 16px;
+            padding: 7px 16px;
             border-radius: 20px;
             transition: all 0.2s ease-in-out;
-            margin: 0 4px;
         }
         .nav-bar a:hover {
             color: #000;
             background: #e9ecef;
         }
-        /* Pressed-in / Dented active button look */
         .nav-bar a.active {
-            color: #333;
+            color: #222;
             background: #e2e6ea;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
-            font-weight: bold;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+            font-weight: 600;
         }
 
-        /* Layout for Photo and Bubble */
+        /* Profile & Speech Bubble */
+        .profile-section {
+            text-align: center;
+            margin-bottom: 36px;
+        }
         .profile-container {
             position: relative;
-            display: inline-block; 
-            margin-bottom: 20px;
+            display: inline-block;
+            margin-bottom: 24px;
         }
-
-        /* Speech Bubble Styling */
+        .profile-photo {
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 1 / 1;
+            object-fit: cover;
+            border-radius: 24px;
+            display: block;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
         .speech-bubble {
             position: absolute;
-            top: 8px;   
-            right: 5%;  
-            background: #fcfaf0;
-            border-radius: 15px;
-            padding: 15px 25px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            top: 14px;
+            left: calc(100% + 14px);
+            background: var(--bubble-bg);
+            border: 1px solid #efe9d1;
+            border-radius: 16px;
+            padding: 12px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
             z-index: 10;
         }
-        
-        .speech-bubble:after {
+        .speech-bubble::after {
             content: '';
             position: absolute;
-            top: 50%;
-            left: -15px;
+            top: 22px;
+            left: -10px;
             width: 0;
             height: 0;
-            border: 15px solid transparent;
-            border-right-color: #fcfaf0;
-            border-left: 0;
-            margin-top: -15px;
+            border-top: 8px solid transparent;
+            border-bottom: 8px solid transparent;
+            border-right: 10px solid var(--bubble-bg);
         }
 
-        /* Typewriter animation */
+        /* Typewriter Animation */
         .typewriter p {
-            overflow: hidden; 
-            border-right: 0.15em solid black; 
-            white-space: nowrap; 
-            margin: 0; 
-            font-size: 22px;
-            font-weight: normal; 
-            font-family: 'Courier New', Courier, monospace; 
+            overflow: hidden;
+            border-right: 2px solid var(--text-primary);
+            white-space: nowrap;
+            margin: 0;
+            font-size: 19px;
+            font-family: 'Courier New', Courier, monospace;
             width: 0;
-            animation: 
-                typing 1.2s steps(10, end) forwards,
+            animation:
+                typing 1.1s steps(8, end) forwards,
                 blink-caret 0.75s step-end infinite;
         }
 
         @keyframes typing {
-            from { width: 0 }
-            to { width: 8.5ch }
+            from { width: 0; }
+            to { width: 8.5ch; }
         }
 
         @keyframes blink-caret {
-            from, to { border-color: transparent }
-            50% { border-color: black; }
+            from, to { border-color: transparent; }
+            50% { border-color: var(--text-primary); }
+        }
+
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0 0 8px 0;
+        }
+        .subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+            margin: 0 0 24px 0;
+        }
+
+        /* Bio & Action Buttons */
+        .intro-text {
+            text-align: left;
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin: 0 0 28px 0;
+        }
+        .cta-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 10px;
+            transition: all 0.18s ease;
+        }
+        .btn-primary {
+            background: var(--text-primary);
+            color: #fff;
+            border: 1px solid var(--text-primary);
+        }
+        .btn-primary:hover {
+            background: #333;
+        }
+        .btn-secondary {
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+        .btn-secondary:hover {
+            background: #e9ecef;
+        }
+
+        /* Divider & Journey */
+        .divider {
+            margin: 48px 0 36px;
+            border: 0;
+            border-top: 1px solid var(--border);
+        }
+        .journey-section {
+            text-align: left;
+        }
+        .journey-section h2 {
+            font-size: 22px;
+            font-weight: 650;
+            letter-spacing: -0.01em;
+            margin: 0 0 16px 0;
+        }
+        .journey-section p {
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin: 0 0 18px 0;
+        }
+        .journey-section p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Mobile Adjustment */
+        @media (max-width: 600px) {
+            .profile-photo {
+                max-width: 260px;
+            }
+            .speech-bubble {
+                position: static;
+                display: inline-block;
+                margin-top: 14px;
+            }
+            .speech-bubble::after {
+                display: none;
+            }
         }
     </style>
 </head>
-<body style="font-family: Arial, sans-serif; text-align: center; max-width: 800px; margin: 0 auto; padding: 20px;">
-    
-    <!-- Navigation Menu with Pill Design -->
-    <div class="nav-bar">
-        <a href="index.html" class="active">About</a>
-        <a href="bsc-thesis.html">BSc Thesis</a>
-        <a href="projects.html">Projects</a>
-        <a href="hobbies.html">Hobbies</a>
+<body>
+
+    <!-- Navigation Menu -->
+    <div class="nav-wrapper">
+        <nav class="nav-bar">
+            <a href="index.html" class="active">About</a>
+            <a href="bsc-thesis.html">BSc Thesis</a>
+            <a href="projects.html">Projects</a>
+            <a href="hobbies.html">Hobbies</a>
+        </nav>
     </div>
 
-    <!-- Profile Container: Photo and Overlapping Bubble -->
-    <div class="profile-container">
-        <!-- Profile Photo -->
-        <img src="Serin_profile.jpg" alt="Serin Baek" width="500" style="border-radius: 20%; display: block;">
-
-        <!-- Speech Bubble -->
-        <div class="speech-bubble">
-            <div class="typewriter">
-                <p>Welcome!</p>
+    <!-- Profile & Intro -->
+    <section class="profile-section">
+        <div class="profile-container">
+            <img src="Serin_profile.jpg" alt="Serin Baek" class="profile-photo">
+            <div class="speech-bubble">
+                <div class="typewriter">
+                    <p>Welcome!</p>
+                </div>
             </div>
         </div>
-    </div>
 
-    <h1><strong>Serin Baek</strong></h1>
-    
-    <p style="font-size: 16px; text-align: left; line-height: 1.5;">I’m a final-year MSci Pharmacology student at University College London, seeking a PhD position. My master’s research investigates how membrane voltage varies across cell types and between the apical and basolateral membranes of primary human nasal epithelial cells. I combine fluorescence lifetime imaging with computational modelling to study how individual cells contribute to the electrical behaviour of the airway epithelium. Ultimately, I want to understand how changes in these electrical properties contribute to airway diseases. Taking a step further, I aspire to apply the electrophysiology techniques to invetigate how cancer evolves.  
-</p>
+        <h1>Serin Baek</h1>
+        <p class="subtitle">MSci Pharmacology · University College London</p>
 
-    <p style="margin-top: 30px;">
-        <a href="CV.pdf" target="_blank"><button style="padding: 12px 24px; font-size: 16px; cursor: pointer; margin-right: 15px;">CV</button></a>
-        <a href="https://www.linkedin.com/in/serin-baek-0a2bb2292" target="_blank"><button style="padding: 12px 24px; font-size: 16px; cursor: pointer;">LinkedIn</button></a>
-    </p>
+        <p class="intro-text">
+            I’m a final-year MSci Pharmacology student at University College London, seeking a PhD position. My master’s research investigates how membrane voltage varies across cell types and between the apical and basolateral membranes of primary human nasal epithelial cells. I combine fluorescence lifetime imaging with computational modelling to study how individual cells contribute to the electrical behaviour of the airway epithelium. Ultimately, I want to understand how changes in these electrical properties contribute to airway diseases. Taking a step further, I aspire to apply electrophysiology techniques to investigate how cancer evolves.
+        </p>
 
-    <!-- Divider Line -->
-    <hr style="margin: 50px 0 30px 0; border: 0; border-top: 1px solid #ddd;">
+        <div class="cta-group">
+            <a href="CV.pdf" target="_blank" class="btn btn-primary">View CV</a>
+            <a href="https://www.linkedin.com/in/serin-baek-0a2bb2292" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+        </div>
+    </section>
+
+    <hr class="divider">
 
     <!-- Personal Story Section -->
-    <div style="text-align: left;">
-        <h2 style="font-size: 22px; margin-bottom: 15px;">My Journey</h2>
-        
-        <p style="font-size: 16px; line-height: 1.6; margin-bottom: 15px;">
-My interest in pharmacology began during my gap year, when I volunteered at a mobile clinic in Cambodia. Meeting patients who had few effective treatment options made me want to understand how diseases develop and how that knowledge could lead to new therapies. Soon afterwards, I applied to study pharmacology at UCL.
-        
-        <p style="font-size: 16px; line-height: 1.6;">
-When I returned to Cambodia a year later, I spent time in an oncology ward. I remember sitting in a waiting room filled with conversation and laughter. Only later did I learn how advanced many of the patients’ cancers were. I wondered whether earlier diagnosis and better access to treatment would have transformed their lives. Back in London, conversations with people experiencing homelessness showed me how difficult it can be to access care even when services are nearby.        </p>
+    <section class="journey-section">
+        <h2>My Journey</h2>
 
-         <p style="font-size: 16px; line-height: 1.6;">
-At Cambridge, I investigated biomarkers for detecting Barrett’s oesophagus without an endoscopy, dreaming of the possibility of making early detection more accessible. At UCL, studying how electrical properties vary between airway epithelial cells has made me curious about how changes at the level of individual cells contribute to diseases such as cystic fibrosis. I want to pursue a PhD to investigate these kinds of questions and build the expertise to contribute to better ways of detecting and treating disease.    </div>
-    
+        <p>
+            My interest in pharmacology began during my gap year, when I volunteered at a mobile clinic in Cambodia. Meeting patients who had few effective treatment options made me want to understand how diseases develop and how that knowledge could lead to new therapies. Soon afterwards, I applied to study pharmacology at UCL.
+        </p>
+
+        <p>
+            When I returned to Cambodia a year later, I spent time in an oncology ward. I remember sitting in a waiting room filled with conversation and laughter. Only later did I learn how advanced many of the patients’ cancers were. I wondered whether earlier diagnosis and better access to treatment would have transformed their lives. Back in London, conversations with people experiencing homelessness showed me how difficult it can be to access care even when services are nearby.
+        </p>
+
+        <p>
+            At Cambridge, I investigated biomarkers for detecting Barrett’s oesophagus without an endoscopy, dreaming of the possibility of making early detection more accessible. At UCL, studying how electrical properties vary between airway epithelial cells has made me curious about how changes at the level of individual cells contribute to diseases such as cystic fibrosis. I want to pursue a PhD to investigate these kinds of questions and build the expertise to contribute to better ways of detecting and treating disease.
+        </p>
+    </section>
+
 </body>
 </html>
