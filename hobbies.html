@@ -3,219 +3,302 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hobbies - Serin Baek</title>
+    <title>Hobbies | Serin Baek</title>
     <link rel="icon" href="CFTR.png" type="image/png">
     <style>
+        :root {
+            --text-primary: #1a1a1a;
+            --text-secondary: #4a5568;
+            --text-muted: #718096;
+            --accent: #2b6cb0;
+            --border: #e2e8f0;
+            --bg-subtle: #f8f9fa;
+            --turntable-bg: #1e2024;
+            --turntable-border: #3a3f47;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-primary);
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 30px 20px 60px;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        .nav-wrapper {
+            text-align: center;
+            margin-bottom: 44px;
+        }
         .nav-bar {
-            margin-bottom: 30px;
-            background: #f8f9fa;
-            display: inline-block;
-            padding: 8px 16px;
+            background: var(--bg-subtle);
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px;
+            padding: 6px 10px;
             border-radius: 30px;
             border: 1px solid #eaeaea;
         }
         .nav-bar a {
             text-decoration: none;
-            font-size: 16px;
+            font-size: 15px;
             color: #666;
-            padding: 8px 16px;
+            padding: 7px 16px;
             border-radius: 20px;
             transition: all 0.2s ease-in-out;
-            margin: 0 4px;
         }
         .nav-bar a:hover {
             color: #000;
             background: #e9ecef;
         }
-        /* Pressed-in / Dented active button look */
         .nav-bar a.active {
-            color: #333;
+            color: #222;
             background: #e2e6ea;
-            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15);
-            font-weight: bold;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.12);
+            font-weight: 600;
         }
 
-        /* Record Player / Drop Zone Styling */
-        .turntable-container {
-            background: #222;
-            width: 320px;
-            height: 320px;
-            border-radius: 20px;
-            margin: 20px auto;
-            position: relative;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 4px solid #444;
-            transition: border-color 0.2s;
-        }
-
-        .turntable-container.drag-over {
-            border-color: #b22222;
-        }
-
-        .vinyl {
-            width: 280px;
-            height: 280px;
-            background: radial-gradient(circle, #111 30%, #222 31%, #111 32%, #000 65%, #222 66%, #111 70%);
-            border-radius: 50%;
-            position: relative;
-            box-shadow: 0 0 10px rgba(0,0,0,0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .vinyl-label {
-            width: 100px;
-            height: 100px;
-            background: #b22222;
-            border-radius: 50%;
-            border: 3px dashed #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 10px;
-            font-weight: bold;
+        /* Header & Intro */
+        header {
             text-align: center;
-            padding: 5px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin: 0;
+        }
+        .intro-text {
+            text-align: left;
+            font-size: 16px;
+            color: var(--text-secondary);
+            margin: 0 0 36px 0;
+        }
+        .shelf-prompt {
+            text-align: center;
+            font-size: 14.5px;
+            color: var(--text-muted);
+            margin: 0 0 20px 0;
         }
 
-        /* Spin Animation */
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .spinning {
-            animation: spin 3s linear infinite;
-        }
-
-        /* CD Shelf / Container Layout */
+        /* CD Shelf */
         .cd-shelf {
             display: flex;
             justify-content: center;
-            gap: 30px;
-            margin: 20px 0;
+            gap: 36px;
+            margin: 0 0 36px 0;
             flex-wrap: wrap;
         }
-
         .cd-wrapper {
+            width: 190px;
             text-align: center;
         }
-
-        /* Round Draggable CD */
         .draggable-cd {
-            width: 110px;
-            height: 110px;
-            background: radial-gradient(circle, #111 30%, #222 31%, #111 32%, #000 65%, #222 66%, #111 70%);
+            width: 108px;
+            height: 108px;
+            background: conic-gradient(
+                from 45deg,
+                #d8dde3,
+                #eef3f8,
+                #b8c4d0,
+                #f5f7fa,
+                #c5d0dc,
+                #d8dde3
+            );
             border-radius: 50%;
-            margin: 0 auto 8px auto;
+            margin: 0 auto 10px auto;
             position: relative;
-            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
             display: flex;
             align-items: center;
             justify-content: center;
             cursor: grab;
             user-select: none;
-            transition: transform 0.2s, box-shadow 0.2s, width 0.3s, height 0.3s;
-            border: 2px solid #444;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            border: 1px solid #cbd5e0;
         }
-
         .draggable-cd:active {
             cursor: grabbing;
         }
-
         .draggable-cd:hover {
-            box-shadow: 0 8px 20px rgba(0,0,0,0.4);
             transform: translateY(-3px);
+            box-shadow: 0 10px 22px rgba(0, 0, 0, 0.18);
         }
-
         .cd-inner-label {
-            width: 38px;
-            height: 38px;
-            background: #b22222;
+            width: 44px;
+            height: 44px;
+            background: #9b2c2c;
             border-radius: 50%;
-            border: 2px dashed #fff;
+            border: 2px solid rgba(255, 255, 255, 0.85);
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
-            font-size: 7px;
-            font-weight: bold;
+            color: #fff;
+            font-size: 8px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
             text-align: center;
+            line-height: 1.15;
             padding: 2px;
-            transition: width 0.3s, height 0.3s, font-size 0.3s;
+        }
+        .cd-inner-label.ravel {
+            background: #2b6cb0;
+        }
+        .cd-title {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin: 0;
+        }
+        .cd-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin: 2px 0 0 0;
         }
 
-        /* Growing puzzle effect when hovering over turntable */
-        .turntable-container.drag-over .draggable-cd {
-            width: 280px;
-            height: 280px;
+        /* Turntable Player */
+        .turntable-container {
+            background: var(--turntable-bg);
+            width: 290px;
+            height: 290px;
+            border-radius: 24px;
+            margin: 0 auto 20px auto;
+            position: relative;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid var(--turntable-border);
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+        .turntable-container.drag-over {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+        .vinyl {
+            width: 246px;
+            height: 246px;
+            background: radial-gradient(
+                circle,
+                #16181c 26%,
+                #26292f 27%,
+                #121417 28%,
+                #0b0c0e 66%,
+                #23262c 67%,
+                #121417 70%
+            );
+            border-radius: 50%;
+            position: relative;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .vinyl-label {
+            width: 88px;
+            height: 88px;
+            background: #4a5568;
+            border-radius: 50%;
+            border: 2px dashed rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 10.5px;
+            font-weight: 600;
+            text-align: center;
+            line-height: 1.25;
+            padding: 6px;
+            transition: background 0.2s ease;
         }
 
-        .turntable-container.drag-over .cd-inner-label {
-            width: 100px;
-            height: 100px;
-            font-size: 10px;
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spinning {
+            animation: spin 3.2s linear infinite;
         }
 
+        /* Status & Controls */
+        .now-playing {
+            text-align: center;
+            font-size: 15px;
+            color: var(--text-secondary);
+            margin: 0 0 16px 0;
+            min-height: 24px;
+        }
         .controls {
-            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
         }
-
         .btn-control {
             padding: 10px 20px;
-            font-size: 15px;
+            font-size: 14.5px;
+            font-weight: 600;
             cursor: pointer;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-            background: #f8f9fa;
-            margin: 5px;
-            transition: background 0.2s;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--bg-subtle);
+            color: var(--text-primary);
+            transition: all 0.18s ease;
         }
-
         .btn-control:hover {
-            background: #e2e8f0;
+            background: #e9ecef;
+        }
+        .btn-control.primary {
+            background: var(--text-primary);
+            color: #fff;
+            border-color: var(--text-primary);
+        }
+        .btn-control.primary:hover {
+            background: #333;
         }
     </style>
 </head>
-<body style="font-family: Arial, sans-serif; text-align: center; max-width: 800px; margin: 0 auto; padding: 20px;">
-    
+<body>
+
     <!-- Navigation Menu -->
-    <div class="nav-bar">
-        <a href="index.html">About</a>
-        <a href="bsc-thesis.html">BSc Thesis</a>
-        <a href="projects.html">Projects</a>
-        <a href="hobbies.html" class="active">Hobbies</a>
+    <div class="nav-wrapper">
+        <nav class="nav-bar">
+            <a href="index.html">About</a>
+            <a href="bsc-thesis.html">BSc Thesis</a>
+            <a href="projects.html">Projects</a>
+            <a href="hobbies.html" class="active">Hobbies</a>
+        </nav>
     </div>
 
-    <h1 style="font-size: 32px; margin-bottom: 15px;"><strong>Hobbies</strong></h1>
-    
-    <!-- Personal Intro Paragraph -->
-    <p style="font-size: 16px; text-align: left; line-height: 1.6; margin-bottom: 30px;">
-        Outside academics, I play the violin as part of UCL Symphony Orchestra, and I love listening to music :) Below are some of my favourite pieces!
+    <header>
+        <h1>Hobbies</h1>
+    </header>
+
+    <p class="intro-text">
+        Outside academics, I play the violin as part of the UCL Symphony Orchestra and enjoy listening to classical repertoire. Drag a CD onto the turntable—or click a CD—to listen.
     </p>
 
-    <p style="color: #666; margin-bottom: 15px;">Drag a CD of your choice onto the turntable below:</p>
+    <p class="shelf-prompt">Select or drag a CD onto the turntable below:</p>
 
-    <!-- CD Shelf containing both interactive CDs -->
+    <!-- CD Shelf -->
     <div class="cd-shelf">
         <div class="cd-wrapper">
-            <div class="draggable-cd" draggable="true" id="cdRachmaninoff" ondragstart="drag(event, 'Rachmaninoff')" title="Drag onto turntable">
+            <div class="draggable-cd" draggable="true" id="cdRachmaninoff" ondragstart="drag(event, 'Rachmaninoff')" onclick="loadAndPlayTrack('Rachmaninoff')" title="Drag onto turntable or click to play">
                 <div class="cd-inner-label">Rachmaninoff</div>
             </div>
-            <p style="font-size: 13px; font-weight: bold; margin: 0;">Rachmaninoff: Symphony No. 2</p>
-            <p style="font-size: 11px; color: #666; margin: 2px 0 0 0;">III. Adagio</p>
+            <p class="cd-title">Rachmaninoff: Symphony No. 2</p>
+            <p class="cd-subtitle">III. Adagio</p>
         </div>
 
         <div class="cd-wrapper">
-            <div class="draggable-cd" draggable="true" id="cdRavel" ondragstart="drag(event, 'ravel')" title="Drag onto turntable">
-                <div class="cd-inner-label" style="background: #1f4e78;">Ravel</div>
+            <div class="draggable-cd" draggable="true" id="cdRavel" ondragstart="drag(event, 'ravel')" onclick="loadAndPlayTrack('ravel')" title="Drag onto turntable or click to play">
+                <div class="cd-inner-label ravel">Ravel</div>
             </div>
-            <p style="font-size: 13px; font-weight: bold; margin: 0;">Ravel: Pavane pour une infante défunte, M.19</p>
+            <p class="cd-title">Ravel: Pavane pour une infante défunte, M.19</p>
         </div>
     </div>
 
@@ -227,12 +310,12 @@
     </div>
 
     <!-- Now Playing Display -->
-    <p id="nowPlaying" style="font-style: italic; color: #444; font-size: 16px; margin-bottom: 10px;">Status: Stopped</p>
+    <p id="nowPlaying" class="now-playing">Status: Stopped</p>
 
     <!-- Playback Controls -->
     <div class="controls">
-        <button class="btn-control" onclick="togglePlay()" style="background: #212529; color: white;">Play / Pause</button>
-        <button class="btn-control" onclick="resetPlayer()">Eject CD</button>
+        <button type="button" class="btn-control primary" onclick="togglePlay()">Play / Pause</button>
+        <button type="button" class="btn-control" onclick="resetPlayer()">Eject CD</button>
     </div>
 
     <!-- Audio Elements -->
@@ -241,18 +324,18 @@
 
     <script>
         let currentAudio = null;
+        let activeTrackName = "";
         const vinyl = document.getElementById('vinylRecord');
         const cdLabel = document.getElementById('cdLabel');
         const nowPlaying = document.getElementById('nowPlaying');
         const turntable = document.getElementById('turntable');
-        let activeTrackName = "";
 
         function allowDrop(ev) {
             ev.preventDefault();
             turntable.classList.add('drag-over');
         }
 
-        function removeHighlight(ev) {
+        function removeHighlight() {
             turntable.classList.remove('drag-over');
         }
 
@@ -264,7 +347,9 @@
             ev.preventDefault();
             turntable.classList.remove('drag-over');
             const trackKey = ev.dataTransfer.getData("text");
-            loadAndPlayTrack(trackKey);
+            if (trackKey) {
+                loadAndPlayTrack(trackKey);
+            }
         }
 
         function loadAndPlayTrack(trackKey) {
@@ -275,43 +360,43 @@
 
             if (trackKey === 'Rachmaninoff') {
                 currentAudio = document.getElementById('audioRach');
-                cdLabel.innerHTML = `Rachmaninoff`;
-                cdLabel.style.background = '#b22222';
-                activeTrackName = "Rachmaninoff - Symphony No. 2 (III. Adagio)";
+                cdLabel.innerHTML = "Rachmaninoff";
+                cdLabel.style.background = '#9b2c2c';
+                activeTrackName = "Rachmaninoff — Symphony No. 2 (III. Adagio)";
             } else if (trackKey === 'ravel') {
                 currentAudio = document.getElementById('audioRavel');
-                cdLabel.innerHTML = `Ravel<br>Pavane`;
-                cdLabel.style.background = '#1f4e78';
-                activeTrackName = "Ravel: Pavane pour une infante défunte, M.19";
+                cdLabel.innerHTML = "Ravel<br>Pavane";
+                cdLabel.style.background = '#2b6cb0';
+                activeTrackName = "Ravel — Pavane pour une infante défunte, M.19";
+            } else {
+                return;
             }
 
-            if (currentAudio) {
-                nowPlaying.innerText = `Playing: ${activeTrackName}`;
-                currentAudio.play().then(() => {
-                    vinyl.classList.add('spinning');
-                }).catch(error => {
-                    console.log("Playback error:", error);
-                    nowPlaying.innerText = `Paused (Click Play)`;
-                });
-            }
+            nowPlaying.textContent = `Playing: ${activeTrackName}`;
+            currentAudio.play().then(() => {
+                vinyl.classList.add('spinning');
+            }).catch(() => {
+                vinyl.classList.remove('spinning');
+                nowPlaying.textContent = `Loaded: ${activeTrackName} (Click Play / Pause)`;
+            });
         }
 
         function togglePlay() {
             if (!currentAudio) {
-                alert('Please drop a CD onto the turntable first!');
+                nowPlaying.textContent = "Select or drop a CD onto the turntable first.";
                 return;
             }
             if (currentAudio.paused) {
                 currentAudio.play().then(() => {
                     vinyl.classList.add('spinning');
-                    nowPlaying.innerText = `Playing: ${activeTrackName}`;
-                }).catch(err => {
-                    alert("Please click Play/Pause after interacting with the page.");
+                    nowPlaying.textContent = `Playing: ${activeTrackName}`;
+                }).catch(() => {
+                    nowPlaying.textContent = "Unable to start playback in this browser context.";
                 });
             } else {
                 currentAudio.pause();
                 vinyl.classList.remove('spinning');
-                nowPlaying.innerText = `Paused`;
+                nowPlaying.textContent = `Paused: ${activeTrackName}`;
             }
         }
 
@@ -322,14 +407,15 @@
             }
             vinyl.classList.remove('spinning');
             currentAudio = null;
+            activeTrackName = "";
             cdLabel.innerHTML = "Drop CD Here";
-            cdLabel.style.background = '#b22222';
-            nowPlaying.innerText = `Status: Stopped`;
+            cdLabel.style.background = '#4a5568';
+            nowPlaying.textContent = "Status: Stopped";
         }
 
         function stopRotation() {
             vinyl.classList.remove('spinning');
-            nowPlaying.innerText = `Finished`;
+            nowPlaying.textContent = `Finished: ${activeTrackName}`;
         }
     </script>
 </body>
